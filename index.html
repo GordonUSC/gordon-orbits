@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gordon · The Objective Orbits</title>
+<meta name="description" content="Gordon's network ranked by hard signal, not perception.">
+<style>
+:root{--bg:#05060d;--bg2:#0b0d18;--panel:#10132600;--line:#222640;--ink:#eef0fa;--mut:#969dbd;
+--infra:#ff5470;--family:#e9b949;--inst:#54d08a;--elders:#8b93c0;--frontier:#ff8a3d;--joy:#ff5fa2;--dormant:#5f6584;
+--sans:"Avenir Next","Helvetica Neue",Arial,sans-serif;--serif:"Hoefler Text",Palatino,Georgia,serif;--mono:"SFMono-Regular",ui-monospace,Menlo,monospace;}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 700px at 50% 40%,rgba(73,214,233,.06),transparent 60%),var(--bg);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+.k{font-family:var(--sans);letter-spacing:.24em;text-transform:uppercase;font-size:11.5px;color:var(--mut);margin-bottom:6px}
+.h{font-size:clamp(25px,4vw,38px);font-style:italic;font-weight:600;line-height:1.08;margin:.05em 0 .4em}
+.lede{color:var(--mut);font-size:16.5px;font-family:var(--sans);max-width:74ch;line-height:1.6}
+header{padding:56px 0 18px}
+.eyebrow{font-family:var(--mono);letter-spacing:.26em;text-transform:uppercase;font-size:12px;color:var(--joy)}
+h1{font-size:clamp(38px,8vw,82px);line-height:.94;margin:.1em 0 .12em;font-weight:600;letter-spacing:-.02em}
+h1 .g{font-style:italic;color:var(--mut)}
+.note{background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--frontier);border-radius:12px;padding:15px 18px;margin:18px 0;font-family:var(--sans);font-size:13.5px;color:#c9cee6;line-height:1.55}
+.note b{color:var(--ink)}
+section{padding:30px 0;border-top:1px solid var(--line)}
+.stage{position:relative}
+svg#orb{width:100%;height:min(86vh,780px);display:block}
+svg#orb text{font-family:var(--sans);fill:var(--ink);pointer-events:none}
+.ring{fill:none;stroke:#1c2038;stroke-dasharray:3 5}
+.rlabel{font-family:var(--mono);font-size:10px;fill:#3c4straps;fill:#444a6e;letter-spacing:.1em}
+.dot{cursor:pointer}
+.dot circle{transition:stroke .15s,r .15s}
+.dot text{font-size:10px;paint-order:stroke;stroke:#05060d;stroke-width:3px;stroke-linejoin:round;text-anchor:middle}
+.center{font-family:var(--serif);font-style:italic;font-size:18px;fill:var(--ink);text-anchor:middle}
+.dim{opacity:.16;transition:opacity .25s}
+.panel{position:absolute;left:14px;top:14px;width:270px;max-width:calc(100% - 28px);background:rgba(12,15,28,.95);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-family:var(--sans);transform:translateX(-120%);transition:transform .3s}
+.panel.show{transform:none}
+.panel .x{position:absolute;right:12px;top:9px;color:var(--mut);cursor:pointer;font-size:18px}
+.panel .nm{font-family:var(--serif);font-style:italic;font-size:20px}
+.panel .tag{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;margin:4px 0 10px}
+.panel .row{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px solid var(--line)}
+.panel .row span:first-child{color:var(--mut)}
+.panel .nt{font-size:13px;color:#cdd2ea;margin-top:10px;line-height:1.5}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.toggle{font-family:var(--sans);font-size:12.5px;color:var(--mut);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.toggle.on{color:#05060d;background:var(--ink);font-weight:700;border-color:var(--ink)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-family:var(--sans);font-size:12px;color:var(--mut)}
+.legend span{display:flex;align-items:center;gap:6px}.legend .d{width:9px;height:9px;border-radius:50%}
+.div{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:18px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card .t{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.card h4{margin:.3em 0 .3em;font-size:18px}.card p{font-family:var(--sans);font-size:13px;color:#c8cde6;line-height:1.5;margin:0}
+@media(max-width:760px){.div{grid-template-columns:1fr}}
+footer{padding:30px 0 64px;color:var(--mut);font-family:var(--sans);font-size:12px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">THE OBJECTIVE ORBITS · perception stripped</div>
+  <h1>Who's <span class="g">actually</span> close.</h1>
+  <p class="lede">Not by how it feels, by the signal. Distance from center = how much real traffic flows (iMessage volume + email volume + recency). Angle = which world. Tap anyone for their hard numbers, and for where the data disagrees with the story.</p>
+  <div class="note"><b>One honest caveat.</b> A lot of the iMessage volume is <b>me</b> (Darby) coordinating your people on your behalf, so the inner rings partly measure "who I actively manage for you," not only who you personally text. Gmail-primary people (Eric, Vorhaus) and in-person/festival bonds (Mason, Drake) and quiet elders (Pete, Geoff) all under-count, so I've folded email and tenure in too. Read it as a lens, not a verdict.</div>
+  <div class="controls">
+    <button class="toggle" id="divBtn">⚡ Show where data ≠ your perception</button>
+    <button class="toggle" id="resetBtn">Reset</button>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <div class="stage">
+    <svg id="orb" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="panel" id="panel">
+      <span class="x" id="px">×</span>
+      <div class="nm" id="pnm"></div>
+      <div class="tag" id="ptag"></div>
+      <div id="prows"></div>
+      <div class="nt" id="pnt"></div>
+    </div>
+  </div>
+  <div class="legend" id="legend"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="k" style="color:var(--joy)">Perception, stripped</div>
+  <h2 class="h">Three places the data disagrees with the story.</h2>
+  <div class="div">
+    <div class="card"><div class="t" style="color:var(--frontier)">Closer than you think</div><h4>Volume-central, story-peripheral.</h4><p>Mabel (190 msgs), Mike Vorhaus (83 emails), and Adam Arrigo (69 msgs, active) all out-traffic people you'd call closer. Adam was even filed as "faded", he isn't. They sit in your inner ring whether the narrative noticed or not.</p></div>
+    <div class="card"><div class="t" style="color:var(--family)">Loved, not texted</div><h4>Story-central, volume-modest.</h4><p>Mason (45), Brennan (43), Drake (38), Quinn (2), Andrew (5). The bonds you'd name first live in person and at festivals, not in the message log. Low volume here is not low closeness, it's a different channel.</p></div>
+    <div class="card"><div class="t" style="color:var(--elders)">Quiet but deep</div><h4>High value, low volume.</h4><p>Pete (15 years, 12 emails), Geoff Keighley (21 years, 1 email), Alan (the $80K Take-Two tie, 5 emails). Tenure and stakes don't show up as traffic. The longest ties are the faintest signal.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">The Objective Orbits · ranked from chat.db iMessage counts + Gmail volume + tenure · built by Darby, 2026 · a lens, not a verdict. Open question: which "Matt" is which (chat 1 St. Louis vs chat 22 Vegas).</div></footer>
+
+<script>
+const TAX={infra:{c:'#ff5470',l:'Infrastructure'},family:{c:'#e9b949',l:'Chosen family'},inst:{c:'#54d08a',l:'Institution-runners'},elders:{c:'#8b93c0',l:'Elders / peers'},frontier:{c:'#ff8a3d',l:'New frontier'},joy:{c:'#ff5fa2',l:'Joy engine'},dormant:{c:'#5f6584',l:'Dormant'}};
+// [name, orbit(0-4), tax, imsg, email, last, note, divergent]
+const D=[
+ ['Joe',0,'infra',248,157,'06-18','Husband. #1 by combined traffic. Financial keystone, every invoice & IRS letter.',false],
+ ['Eric',0,'inst',8,247,'06-18','Operational keystone. #1 by email (247 since 2025). Gmail-primary, so light on iMessage.',true],
+ ['Mabel',1,'inst',190,20,'06-18','#2 by iMessage (190). Your highest-traffic working relationship after Joe, mostly GGP ops.',true],
+ ['Matt · ch1',1,'family',112,0,'06-16','#3 by iMessage (112). Just turned 40, softball, substack "mattdreamson". Not clearly filed — WHO is this?',true],
+ ['Foster',1,'infra',95,5,'06-20','15-yr financial-trust infrastructure. Producing music with MC Lars.',false],
+ ['Vorhaus',1,'frontier',2,83,'06','83 emails since 2025 — objectively top-5, not a minor "rising" node. Ask for intros, not capital.',true],
+ ['Adam Arrigo',1,'frontier',69,4,'06-19','69 msgs, active to 6/19. NOT faded (was mislabeled). qoral.ai, godfather of Bo.',true],
+ ['Sinjin',1,'infra',3,70,'06','The 4-yr-lead funding machine (Houser $50K→$90K). The data study missed him entirely.',true],
+ ['Logan',1,'joy',56,2,'06-17','56 msgs. Out In Hollywood. More active than the narrative tracked.',true],
+ ['Mason',1,'family',45,1,'06-20','Best friend. 45 msgs — mid by volume, top by heart. Loved in person, not in text.',true],
+ ['Brennan',1,'family',43,2,'06-20','Son. 43 msgs. Same: emotionally Orbit 0, by traffic Orbit 1.',true],
+ ['Alex',1,'inst',42,30,'06-22','CYSTEM lead, WeHo expert, tests the AI. 72 combined.',false],
+ ['Drake',1,'joy',38,1,'06-20','The 2016 elevator. 38 msgs — the bond is festivals, not the log.',false],
+ ['Laylah',2,'joy',39,1,'06-17','Best woman; fintech. Rave-to-tech bridge.',false],
+ ['Trent',2,'joy',31,0,'06-16','EDC crew; Dave Vermillion\'s partner.',false],
+ ['Matt · ch22',2,'joy',24,0,'06-16','Second Matt (Vegas). Likely Matt Levine, EDC local. (Disambiguate vs ch1.)',true],
+ ['Dane',2,'joy',21,0,'06-16','Co-got you into Shambhala. Officiating his wedding Jul.',false],
+ ['Megan',2,'joy',19,0,'06','ch30 (VA). Megan Lennon or Megan Marx — confirm.',true],
+ ['Alexey',2,'frontier',19,1,'06','Fortell Games CEO; AI-curious.',false],
+ ['Mel',2,'family',14,0,'06-20','Drake\'s wife. Just starting with AI.',false],
+ ['Angela',2,'joy',6,2,'06','EDC host; bridging into GGP. Your one Body-axis ally.',false],
+ ['Casey',2,'frontier',4,3,'06','Hasbro XP; ex-dodgeball teammate.',false],
+ ['Rachel H',2,'frontier',3,2,'06','SVP MLS, 14yr ex-Hasbro. Reconnecting.',false],
+ ['Pete',3,'elders',8,12,'06','15-year tie. 12 emails — tenure doesn\'t show as volume.',true],
+ ['Geoff',3,'elders',2,1,'2025','21-YEAR tie. 1 email. The longest bond, the faintest signal.',true],
+ ['Alan',3,'elders',3,5,'06-19','Take-Two, the $80K renewal. High stakes, low volume.',true],
+ ['Quinn',3,'family',2,1,'05','American Outlaw. 2 msgs — pure in-person.',true],
+ ['Andrew',3,'family',5,0,'06-20','Greatest dodgeballer. 5 msgs. Episodic, deep.',false],
+ ['Meggan',3,'elders',1,1,'—','GDC/AIAS institution.',false],
+ ['Susanna',3,'inst',1,2,'—','Games for Change. 7-yr tie through an email change.',false],
+ ['Tracy',3,'inst',0,1,'—','USC; warm but cooling at the routine level.',false],
+ ['Gini',3,'inst',0,2,'—','Runs the weekly USC faculty meeting.',false],
+ ['Jordan',3,'frontier',10,1,'06-17','CMU; Return on Compute. First email June 17.',false],
+ ['Mike Morrow',3,'family',2,0,'06','Harvard friend; Seattle; the 1994 WC Draw.',false],
+ ['Ceci',3,'frontier',1,1,'06','Nexus; Shakira/Alicia Keys. Via Barzun.',false],
+ ['Michaud',4,'dormant',0,0,'2019','Gave you a lifetime-achievement moment, then vanished. Reconnect.',false],
+ ['R. Arndt',4,'dormant',0,0,'—','IGDA-era. Wrote you a strong public rec.',false],
+ ['Buscaglia',4,'dormant',0,0,'—','IGDA-era game attorney.',false],
+ ['K. Edwards',4,'dormant',0,0,'—','IGDA board contemporary.',false]
+];
+const svg=document.getElementById('orb'),NS='http://www.w3.org/2000/svg',CX=400,CY=400;
+const R=[95,180,260,335,388];
+// rings
+[388,335,260,180,95].forEach((r,i)=>{const c=document.createElementNS(NS,'circle');c.setAttribute('cx',CX);c.setAttribute('cy',CY);c.setAttribute('r',r);c.setAttribute('class','ring');svg.appendChild(c);});
+['Orbit 4 · dormant','Orbit 3 · episodic','Orbit 2 · active','Orbit 1 · inner','Orbit 0'].forEach((t,i)=>{const r=[388,335,260,180,95][i];const tx=document.createElementNS(NS,'text');tx.setAttribute('x',CX);tx.setAttribute('y',CY-r+13);tx.setAttribute('class','rlabel');tx.setAttribute('text-anchor','middle');tx.textContent=t;svg.appendChild(tx);});
+// center
+const cc=document.createElementNS(NS,'circle');cc.setAttribute('cx',CX);cc.setAttribute('cy',CY);cc.setAttribute('r',34);cc.setAttribute('fill','#12friend');cc.setAttribute('fill','#141a33');cc.setAttribute('stroke','#3a4membership');cc.setAttribute('stroke','#46507e');svg.appendChild(cc);
+const ct=document.createElementNS(NS,'text');ct.setAttribute('x',CX);ct.setAttribute('y',CY+6);ct.setAttribute('class','center');ct.textContent='Gordon';svg.appendChild(ct);
+// taxonomy base angles
+const order=['family','infra','inst','joy','frontier','elders','dormant'];
+const baseAng={};order.forEach((t,i)=>baseAng[t]=(i/order.length)*Math.PI*2 - Math.PI/2);
+// group counts per (tax) for angular spread
+const byTax={};D.forEach(d=>{(byTax[d[2]]=byTax[d[2]]||[]).push(d);});
+const dots=[];
+Object.entries(byTax).forEach(([tax,arr])=>{
+  arr.forEach((d,i)=>{
+    const spread=0.62, a=baseAng[tax]+(i-(arr.length-1)/2)*(spread/Math.max(arr.length,1))*1.0 + ((i%2)?0.06:-0.06);
+    const r=R[d[1]] - (d[1]===0?0:18) + (i%3-1)*9;
+    const x=CX+Math.cos(a)*r, y=CY+Math.sin(a)*r;
+    const sig=Math.max(d[3],d[4]); const rad=6+Math.min(Math.sqrt(sig)*1.5,16);
+    const g=document.createElementNS(NS,'g');g.setAttribute('class','dot');g.setAttribute('transform',`translate(${x},${y})`);
+    const c=document.createElementNS(NS,'circle');c.setAttribute('r',rad);c.setAttribute('fill',TAX[tax].c);c.setAttribute('fill-opacity',d[1]===4?.5:.9);c.setAttribute('stroke',d[7]?'#fff':'rgba(255,255,255,.2)');c.setAttribute('stroke-width',d[7]?2:1);
+    const t=document.createElementNS(NS,'text');t.setAttribute('y',rad+12);t.textContent=d[0];
+    g.appendChild(c);g.appendChild(t);svg.appendChild(g);
+    g.addEventListener('click',()=>show(d));
+    dots.push({d,g,c});
+  });
+});
+const panel=document.getElementById('panel');
+function show(d){
+  document.getElementById('pnm').textContent=d[0];
+  const tg=document.getElementById('ptag');tg.textContent=TAX[d[2]].l+' · Orbit '+d[1];tg.style.color=TAX[d[2]].c;
+  document.getElementById('prows').innerHTML=
+   '<div class="row"><span>iMessage volume</span><b>'+d[3]+'</b></div>'+
+   '<div class="row"><span>Email (since 2025)</span><b>'+d[4]+'</b></div>'+
+   '<div class="row"><span>Last contact</span><b>'+d[5]+'</b></div>';
+  document.getElementById('pnt').textContent=d[6];
+  panel.classList.add('show');
+}
+document.getElementById('px').onclick=()=>panel.classList.remove('show');
+// legend
+const lg=document.getElementById('legend');Object.values(TAX).forEach(v=>{const s=document.createElement('span');s.innerHTML='<span class="d" style="background:'+v.c+'"></span>'+v.l;lg.appendChild(s);});
+// divergence toggle
+let dv=false;document.getElementById('divBtn').onclick=function(){dv=!dv;this.classList.toggle('on',dv);
+  dots.forEach(o=>o.g.classList.toggle('dim',dv&&!o.d[7]));};
+document.getElementById('resetBtn').onclick=function(){dv=false;document.getElementById('divBtn').classList.remove('on');dots.forEach(o=>o.g.classList.remove('dim'));panel.classList.remove('show');};
+</script>
+</body>
+</html>
